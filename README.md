@@ -1,70 +1,133 @@
-# Getting Started with Create React App
+# SignalR Chat App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A real-time chat application built with Next.js, TypeScript, SignalR, and Tailwind CSS.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 🔐 **Authentication**: Login and registration system
+- 💬 **Real-time Chat**: Instant messaging using SignalR
+- 👥 **Online Users**: See who's currently online
+- 🎨 **Modern UI**: Beautiful interface with Tailwind CSS and Radix UI
+- 📱 **Responsive**: Works on desktop and mobile devices
+- 🔄 **Auto-reconnect**: Automatic reconnection when connection is lost
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Styling**: Tailwind CSS, Radix UI components
+- **Real-time**: SignalR client
+- **HTTP Client**: Axios
+- **Icons**: Lucide React
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```
+chathub/
+├── components/
+│   ├── ui/                    # Reusable UI components
+│   │   ├── button.tsx
+│   │   ├── input.tsx
+│   │   ├── card.tsx
+│   │   ├── tabs.tsx
+│   │   ├── label.tsx
+│   │   ├── alert.tsx
+│   │   ├── scroll-area.tsx
+│   │   └── avatar.tsx
+│   ├── chat-app.tsx          # Main chat interface
+│   ├── login-register.tsx    # Authentication forms
+│   ├── message-list.tsx      # Message display component
+│   └── send-message.tsx      # Message input component
+├── services/
+│   ├── auth-service.ts       # Authentication API calls
+│   └── signalr-service.ts    # SignalR connection management
+├── pages/
+│   ├── _app.tsx             # Next.js app wrapper
+│   └── page.tsx             # Main page component
+├── lib/
+│   └── utils.ts             # Utility functions
+├── globals.css              # Global styles
+├── tailwind.config.js       # Tailwind configuration
+├── tsconfig.json           # TypeScript configuration
+├── next.config.js          # Next.js configuration
+└── package.json            # Dependencies
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 18+ 
+- Backend API running (see backend repository)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Install dependencies:
+```bash
+npm install
+```
 
-### `npm run eject`
+2. Set up environment variables:
+```bash
+# Create .env.local file
+NEXT_PUBLIC_API_URL=https://localhost:7001/api
+NEXT_PUBLIC_SIGNALR_HUB_URL=https://localhost:7001/chathub
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Run the development server:
+```bash
+npm run dev
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Development
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Available Scripts
 
-## Learn More
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run test` - Run tests
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Code Structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Components**: Reusable UI components in `components/ui/`
+- **Pages**: Next.js pages in `pages/`
+- **Services**: API and SignalR services in `services/`
+- **Types**: TypeScript interfaces defined inline
 
-### Code Splitting
+## Backend Integration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This frontend connects to a .NET Core backend with SignalR hub. Make sure your backend is running and the URLs in environment variables match your backend configuration.
 
-### Analyzing the Bundle Size
+## Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Authentication
+- User registration with email validation
+- Secure login with JWT tokens
+- Persistent login state
 
-### Making a Progressive Web App
+### Real-time Chat
+- Instant message delivery
+- Online user indicators
+- Connection status monitoring
+- Auto-reconnection on network issues
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### UI/UX
+- Clean, modern interface
+- Responsive design
+- Loading states and error handling
+- Keyboard shortcuts (Enter to send)
 
-### Advanced Configuration
+## Contributing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-### Deployment
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is licensed under the MIT License.
